@@ -1,139 +1,166 @@
 // src/components/layout/Footer.tsx
 //
 // sanctuary 영역 하단 푸터 컴포넌트임.
-// 게임홈(/sanctuary/game)에서는 푸터를 보여주고,
-// 실제 게임 플레이 하위 경로(/sanctuary/game/...)에서는 풀페이지 몰입을 위해 숨김.
+// 실제 게임 플레이 경로(/sanctuary/game/play/*)에서만 풀페이지 몰입을 위해 숨김.
+// 리디자인 기준으로 크림 배경, 골드 포인트, 4컬럼 푸터 구조로 구성함.
 
 "use client"; // 이 파일이 브라우저에서 동작하는 클라이언트 컴포넌트임
 
-import Link from "next/link"; // 법적 페이지(/legal/*) 링크를 위해 가져옴
-import { usePathname } from "next/navigation"; // 게임 플레이 경로에서는 푸터를 숨기기 위해 현재 경로를 가져옴
-import { useLanguage } from "@/contexts/LanguageContext"; // 현재 언어에 맞는 푸터 문구를 가져오기 위해 사용함
+import Link from "next/link"; // 페이지 이동 링크를 만들기 위해 사용함
+import { usePathname } from "next/navigation"; // 현재 경로 기준 푸터 숨김 여부를 판단하기 위해 사용함
+import { useLanguage } from "@/contexts/LanguageContext"; // 현재 언어와 번역 문구를 가져오기 위해 사용함
 
-// 현재 운영 중인 SNS 채널만 노출함. 추후 채널이 늘어나면 이 배열에 추가
-const socialLinks = [
+const footerColumns = [
   {
-    label: "Instagram",
-    href: "https://www.instagram.com/winkadia?igsh=MTJqZXhvNDllaGFmMg%3D%3D&utm_source=qr",
-    icon: "/images/footer/instagram.png",
+    title: "서비스",
+    links: [
+      { label: "이용권", href: "/legal/notice" },
+      { label: "공지사항", href: "/legal/notice" },
+      { label: "이벤트", href: "/sanctuary" },
+      { label: "고객센터", href: "/legal/notice" },
+    ],
   },
+  {
+    title: "콘텐츠",
+    links: [
+      { label: "시리즈", href: "/sanctuary/series" },
+      { label: "갤러리", href: "/sanctuary/gallery" },
+      { label: "세계관", href: "/sanctuary/world" },
+      { label: "게임", href: "/sanctuary/game" },
+    ],
+  },
+  {
+    title: "회사",
+    links: [
+      { label: "회사 소개", href: "/legal/notice" },
+      { label: "채용 안내", href: "/legal/notice" },
+      { label: "이용 약관", href: "/legal/terms" },
+      { label: "개인정보 처리방침", href: "/legal/privacy" },
+    ],
+  },
+]; // 푸터 중앙 컬럼 링크 데이터임
+
+const socialLinks = [
   {
     label: "YouTube",
     href: "https://www.youtube.com/@%EC%9C%99%EC%B9%B4%EB%94%94%EC%95%84",
-    icon: "/images/footer/youtube.png",
+    text: "YT",
   },
-]; // 푸터에 보여줄 SNS 아이콘 이미지와 이동 경로를 모아둠 (X / TikTok / Mail 등 미운영 채널은 일단 숨김)
-
-const CONTACT_EMAIL = "its.winkadia@gmail.com"; // 푸터 하단에 노출할 공식 문의 이메일임
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/winkadia?igsh=MTJqZXhvNDllaGFmMg%3D%3D&utm_source=qr",
+    text: "IG",
+  },
+  {
+    label: "X",
+    href: "https://x.com",
+    text: "X",
+  },
+  {
+    label: "Contact",
+    href: "mailto:its.winkadia@gmail.com",
+    text: "@",
+  },
+]; // 푸터 SNS 버튼 데이터임
 
 export default function Footer() {
-  // sanctuary 하단 푸터 컴포넌트임
-  const { t, lang } = useLanguage(); // 현재 언어와 번역 문구를 가져옴
-  const pathname = usePathname(); // 현재 접속 중인 경로를 가져옴
+  const pathname = usePathname(); // 현재 페이지 경로를 가져옴
+  const { t } = useLanguage(); // 기존 번역 문구를 가져옴
 
-  const isGamePlayRoute = pathname.startsWith("/sanctuary/game/"); // 게임홈이 아닌 실제 게임 플레이 화면인지 판단함
+  const isGamePlayRoute = pathname.startsWith("/sanctuary/game/play/"); // 실제 게임 플레이 화면인지 판단함
 
   if (isGamePlayRoute) {
     return null;
-  } // 게임 플레이 화면에서는 사이트 푸터를 숨김
-
-  const footerMessage =
-    lang === "ko"
-      ? "당신의 판타지가, 여기에서 빛나기를"
-      : "May your fantasy shine here"; // 현재 언어에 맞는 푸터 메인 문구를 정함
-
-  // 법적 페이지 링크 데이터 - 추가 페이지가 생기면 이 배열에 항목만 추가하면 됨
-  const legalLinks = [
-    { label: t.footer.terms, href: "/legal/terms" },
-    { label: t.footer.privacy, href: "/legal/privacy" },
-    { label: t.footer.notice, href: "/legal/notice" },
-  ];
+  } // 실제 게임 플레이 화면에서는 푸터를 숨김
 
   return (
-    <footer className="relative w-full overflow-hidden">
-      {/* footer.png 위에 푸터 문구와 아이콘을 올리는 영역임 */}
-      <img
-        src="/footer.png"
-        alt=""
-        className="block h-auto w-full select-none object-contain"
-      />
-      {/* public/footer.png 이미지를 원본 비율 그대로 가로 꽉 차게 표시함 */}
+    <footer className="relative border-t border-[#eadcc7] bg-[#fbf1e1] text-[#34291d]">
+      {/* 사이트 하단 전체 푸터 영역임 */}
+      <div className="mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-10 px-7 py-10 lg:grid-cols-[1.45fr_1.4fr_1.2fr] lg:px-12">
+        <section>
+          {/* 브랜드 소개 영역임 */}
+          <Link
+            href="/sanctuary"
+            className="inline-flex items-center gap-1"
+            style={{ textDecoration: "none" }}
+          >
+            <span className="font-serif text-[34px] font-semibold tracking-[0.18em] text-[#2f261c]">
+              WINKADIA
+            </span>
+            <span className="-ml-1 -mt-5 text-[17px] text-[#b8873f]">✦</span>
+          </Link>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 pb-[2.4%] text-center">
-        {/* footer.png 위 중앙에 푸터 내용을 배치함 */}
-        <div className="relative px-5 py-3 sm:px-7 sm:py-4 lg:px-10 lg:py-5">
-          {/* 글씨와 아이콘을 한 번 감싸는 기준 영역임 */}
-          <div className="pointer-events-none absolute inset-[-76px] rounded-[999px] bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,1)_0%,_rgba(255,255,255,0.82)_38%,_rgba(255,255,255,0.42)_62%,_rgba(255,255,255,0)_88%)] blur-[6px]" />
-          {/* 글씨와 아이콘 뒤에 흰색 그라데이션을 깔아 배경에 묻히지 않게 함 */}
+          <p className="mt-4 max-w-[360px] break-keep text-[15px] font-medium leading-[1.75] text-[#76634e]">
+            WINKADIA는 판타지 세계를 담은
+            <br />
+            프리미엄 스토리형 아카이브 플랫폼입니다.
+          </p>
 
-          <div className="relative z-10">
-            {/* 실제 푸터 콘텐츠를 그라데이션 위에 올림 */}
-            <p
-              className="mb-3 break-keep text-[13px] font-black tracking-[0.14em] text-[#6f4fbd] sm:mb-4 sm:text-[21px] lg:mb-5 lg:text-[28px]"
-              style={{ textShadow: "0 1px 5px rgba(255,255,255,0.72)" }}
-            >
-              {footerMessage} ♡
-            </p>
-            {/* 푸터 메인 감성 문구임 */}
-
-            <div className="mb-3 flex items-center justify-center gap-2.5 sm:mb-4 sm:gap-4 lg:mb-5">
-              {/* SNS 아이콘 이미지 버튼들을 가로로 배치함 */}
-              {socialLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ad8fe4]/90 bg-white/78 shadow-[0_5px_16px_rgba(92,64,145,0.20)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white sm:h-10 sm:w-10 lg:h-11 lg:w-11"
-                >
-                  {/* 각 SNS 링크로 이동하는 원형 아이콘 버튼임 */}
-                  <img
-                    src={item.icon}
-                    alt=""
-                    className="h-[15px] w-[15px] select-none object-contain opacity-95 sm:h-[20px] sm:w-[20px] lg:h-[22px] lg:w-[22px]"
-                  />
-                  {/* public/images/footer 안의 아이콘 이미지를 표시함 */}
-                </a>
-              ))}
-            </div>
-
-            {/* 문의 이메일 - SNS 아래에 한 줄로 노출 (mailto 링크) */}
-            <p className="mb-3 hidden text-[12px] font-bold leading-relaxed text-[#5f4b8f] sm:mb-4 sm:block sm:text-[14px] lg:mb-5 lg:text-[15px]">
-              {t.footer.contactLabel}
-              <span className="mx-1.5 text-[#9a7bd7]">·</span>
+          <div className="mt-6 flex items-center gap-3">
+            {/* SNS 원형 버튼 영역임 */}
+            {socialLinks.map((item) => (
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="font-black text-[#6f4fbd] underline-offset-4 transition hover:text-[#4f3a9f] hover:underline"
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#b68a4a] text-[13px] font-black text-white shadow-[0_8px_18px_rgba(125,83,28,0.18)] transition hover:-translate-y-0.5 hover:bg-[#9e6b23]"
+                aria-label={item.label}
               >
-                {CONTACT_EMAIL}
+                {item.text}
               </a>
-            </p>
+            ))}
+          </div>
+        </section>
 
-            <div className="hidden items-center justify-center gap-4 text-[13px] font-black text-[#5f4b8f] sm:flex sm:text-[15px] lg:text-[18px]">
-              {/* 푸터 약관, 개인정보, 법적 고지 링크 영역 */}
-              {legalLinks.map((link, index) => (
-                <span key={link.href} className="inline-flex items-center gap-4">
+        <section className="grid grid-cols-3 gap-7">
+          {/* 푸터 중앙 링크 컬럼 영역임 */}
+          {footerColumns.map((column) => (
+            <div key={column.title}>
+              <h2 className="mb-4 text-[16px] font-black text-[#3a2a19]">
+                {column.title}
+              </h2>
+
+              <div className="flex flex-col gap-2.5">
+                {column.links.map((link) => (
                   <Link
+                    key={`${column.title}-${link.label}`}
                     href={link.href}
-                    className="transition hover:text-[#6f4fbd]"
+                    className="text-[14px] font-medium text-[#76634e] transition hover:text-[#9a6a24]"
                     style={{ textDecoration: "none" }}
                   >
                     {link.label}
                   </Link>
-                  {index < legalLinks.length - 1 && (
-                    <span className="text-[#9a7bd7]">|</span>
-                  )}
-                </span>
-              ))}
+                ))}
+              </div>
             </div>
+          ))}
+        </section>
 
-            <p className="mt-2 hidden text-[12px] font-black tracking-[0.08em] text-[#6f6384] sm:block sm:text-[13px] lg:mt-3 lg:text-[15px]">
-              {t.footer.copyright}
-            </p>
-            {/* 저작권 문구를 표시함 */}
-          </div>
-        </div>
+        <section className="rounded-[22px] border border-[#e4d2b9] bg-[#fff8ed] p-7 shadow-[0_12px_32px_rgba(111,75,31,0.08)]">
+          {/* 오른쪽 CTA 카드 영역임 */}
+          <h2 className="break-keep text-[19px] font-black text-[#5b3c17]">
+            더 많은 이야기를 만나보세요
+          </h2>
+
+          <p className="mt-3 break-keep text-[14px] font-medium leading-[1.7] text-[#7a6650]">
+            WINKADIA에서 새로운 판타지의 세계가 당신을 기다립니다.
+          </p>
+
+          <Link
+            href="/sanctuary/game"
+            className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#c08a35] to-[#9e6b23] px-6 text-[14px] font-black text-white shadow-[0_10px_22px_rgba(158,107,35,0.22)] transition hover:-translate-y-0.5"
+            style={{ textDecoration: "none" }}
+          >
+            <span>지금 시작하기</span>
+            <span aria-hidden="true">▶</span>
+          </Link>
+        </section>
+      </div>
+
+      <div className="border-t border-[#eadcc7] px-7 py-4 text-center text-[13px] font-medium text-[#8a7866]">
+        {/* 카피라이트 영역임 */}
+        {t.footer.copyright || "© 2024 WINKADIA. All rights reserved."}
       </div>
     </footer>
   );

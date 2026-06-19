@@ -1,6 +1,8 @@
 // src/app/sanctuary/game/page.tsx
 //
 // Game 페이지 - FMV 게임 소개 및 에피소드 진입 화면.
+// 기존 게임 데이터, Firebase Storage 이미지, 에피소드/루트/갤러리 이동 구조는 유지함.
+// 화면 색상과 카드 디자인만 WINKADIA 크림+골드 시안 톤으로 변경함.
 
 import Link from "next/link"; // 다른 sanctuary 페이지로 이동하는 링크를 만들기 위해 Link를 가져옴
 import {
@@ -51,34 +53,41 @@ export default function GamePage() {
   const firstEpisode = gameEpisodes.find((episode) => episode.id === "ep-01")!; // 첫 번째 재생 에피소드를 가져옴
 
   return (
-    <div className="flex w-full justify-center px-6 py-20 text-[#32283d] sm:px-8 lg:px-10">
-      {/* 기존 sanctuary layout 배경을 그대로 사용하고, 페이지 내부만 중앙 정렬함 */}
-      <div className="flex w-full max-w-[1560px] flex-col gap-[50px]">
+    <div className="relative isolate flex w-full justify-center overflow-hidden bg-[#fbf6ed] px-6 py-20 text-[#2f261c] sm:px-8 lg:px-10">
+      {/* 페이지 전체 배경 장식 영역임 */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#fbf6ed_0%,#fff8ed_44%,#f4eadb_100%)]" />
+        <div className="absolute left-[-180px] top-[-260px] h-[620px] w-[620px] rounded-full bg-[#ead6b7]/70 blur-[150px]" />
+        <div className="absolute right-[-220px] top-[-180px] h-[640px] w-[640px] rounded-full bg-[#fff1d8]/90 blur-[150px]" />
+        <div className="absolute bottom-[-240px] left-[20%] h-[520px] w-[520px] rounded-full bg-[#e6d4b9]/70 blur-[150px]" />
+      </div>
+
+      <div className="relative z-10 flex w-full max-w-[1560px] flex-col gap-[50px]">
         {/* gap으로 섹션 사이 간격을 조절함 */}
 
-        <section className="relative rounded-[44px] border border-white/80 bg-white/72 p-6 shadow-[0_30px_110px_rgba(120,82,166,0.18)] backdrop-blur-2xl sm:p-8 lg:p-10">
+        <section className="relative overflow-hidden rounded-[44px] border border-[#e2cdae] bg-[#fff8ed]/78 p-6 shadow-[0_30px_110px_rgba(88,59,25,0.14)] backdrop-blur-2xl sm:p-8 lg:p-10">
           {/* 상단 히어로 카드 영역임 */}
-          <div className="pointer-events-none absolute left-[-120px] top-[-140px] h-[360px] w-[360px] rounded-full bg-[#ead8ff]/80 blur-[110px]" />
-          <div className="pointer-events-none absolute bottom-[-160px] right-[-120px] h-[430px] w-[430px] rounded-full bg-[#f4d8ff]/80 blur-[130px]" />
-          <div className="pointer-events-none absolute inset-0 rounded-[44px] bg-[radial-gradient(circle_at_45%_20%,rgba(255,255,255,0.88),rgba(255,255,255,0.22)_48%,transparent_78%)]" />
+          <div className="pointer-events-none absolute left-[-120px] top-[-140px] h-[360px] w-[360px] rounded-full bg-[#efd9ae]/78 blur-[110px]" />
+          <div className="pointer-events-none absolute bottom-[-160px] right-[-120px] h-[430px] w-[430px] rounded-full bg-[#f8e7c8]/86 blur-[130px]" />
+          <div className="pointer-events-none absolute inset-0 rounded-[44px] bg-[radial-gradient(circle_at_45%_20%,rgba(255,250,242,0.88),rgba(255,248,237,0.22)_48%,transparent_78%)]" />
 
           <div className="relative z-10 grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
-            <div className="flex min-h-[540px] flex-col justify-between rounded-[34px] border border-white/70 bg-white/58 px-8 py-11 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] sm:px-10 sm:py-[52px] lg:py-14">
+            <div className="flex min-h-[540px] flex-col justify-between rounded-[34px] border border-[#e6d2b4] bg-[#fffaf2]/68 px-8 py-11 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_18px_46px_rgba(88,59,25,0.08)] sm:px-10 sm:py-[52px] lg:py-14">
               {/* 히어로 왼쪽 텍스트 영역임 */}
               <div>
-                <span className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-[#e6d7fb] bg-white/80 px-5 py-2 text-[12px] font-black uppercase leading-[1.3] tracking-[0.22em] text-[#8b68d8] shadow-sm">
+                <span className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-[#e4c894] bg-[#fff8ed]/90 px-5 py-2 text-[12px] font-black uppercase leading-[1.3] tracking-[0.22em] text-[#a36f28] shadow-sm">
                   <Sparkles size={13} />
                   {gameHero.badge}
                 </span>
 
-                <h1 className="mt-8 break-keep text-[52px] font-black leading-[1.18] tracking-[-0.04em] text-[#2f263b] sm:text-[76px] lg:text-[84px]">
+                <h1 className="mt-8 break-keep text-[52px] font-black leading-[1.18] tracking-[-0.04em] text-[#2f261c] sm:text-[76px] lg:text-[84px]">
                   {gameHero.title}
-                  <span className="mt-3 block leading-[1.18] text-[#8b68d8]">
+                  <span className="mt-3 block leading-[1.18] text-[#b9893e]">
                     {gameHero.subTitle}
                   </span>
                 </h1>
 
-                <p className="mt-8 max-w-[680px] break-keep text-[17px] font-semibold leading-[1.95] text-[#746985] sm:text-[19px]">
+                <p className="mt-8 max-w-[680px] break-keep text-[17px] font-semibold leading-[1.95] text-[#74624c] sm:text-[19px]">
                   {gameHero.description}
                 </p>
               </div>
@@ -86,7 +95,7 @@ export default function GamePage() {
               <div className="mt-14 flex flex-col gap-4 sm:flex-row">
                 <Link
                   href="/sanctuary/game/play/ep-01"
-                  className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#9b78e5] to-[#7f5bcc] px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-white shadow-[0_16px_34px_rgba(127,91,204,0.28)] transition hover:opacity-95"
+                  className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#d7a04a] to-[#a86f25] px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-white shadow-[0_16px_34px_rgba(168,111,37,0.28)] transition hover:opacity-95"
                   style={{ textDecoration: "none" }}
                 >
                   <Play size={19} fill="currentColor" />
@@ -95,7 +104,7 @@ export default function GamePage() {
 
                 <Link
                   href="/sanctuary/series"
-                  className="inline-flex min-h-[60px] items-center justify-center gap-2 rounded-full border border-[#e7dcfa] bg-white/78 px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-[#7f5bcc] shadow-sm transition hover:bg-white"
+                  className="inline-flex min-h-[60px] items-center justify-center gap-2 rounded-full border border-[#e2cdae] bg-[#fff8ed]/86 px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-[#9a6a24] shadow-sm transition hover:bg-[#fffaf2]"
                   style={{ textDecoration: "none" }}
                 >
                   <span>시리즈 보기</span>
@@ -104,7 +113,7 @@ export default function GamePage() {
               </div>
             </div>
 
-            <div className="relative min-h-[540px] overflow-hidden rounded-[34px] border border-white/75 bg-[#2b2140] shadow-[0_28px_80px_rgba(75,48,118,0.24)]">
+            <div className="relative min-h-[540px] overflow-hidden rounded-[34px] border border-[#e6d2b4] bg-[#2f261c] shadow-[0_28px_80px_rgba(88,59,25,0.22)]">
               {/* 대표 포스터 이미지 영역임 */}
               <GameStorageImage
                 path={gameHero.posterPath}
@@ -112,14 +121,14 @@ export default function GamePage() {
                 className="absolute inset-0"
               />
 
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(25,18,38,0.08),rgba(25,18,38,0.76))]" />
-              <div className="absolute left-7 top-7 rounded-full border border-white/24 bg-white/18 px-4 py-2 text-[12px] font-black uppercase leading-[1.3] tracking-[0.14em] text-white backdrop-blur-md">
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(47,38,28,0.05),rgba(47,38,28,0.80))]" />
+              <div className="absolute left-7 top-7 rounded-full border border-white/24 bg-black/22 px-4 py-2 text-[12px] font-black uppercase leading-[1.3] tracking-[0.14em] text-white backdrop-blur-md">
                 Main Preview
               </div>
 
               <Link
                 href="/sanctuary/game/play/ep-01"
-                className="absolute left-8 top-1/2 flex h-[72px] w-[72px] -translate-y-1/2 items-center justify-center rounded-full bg-white/94 text-[#7f5bcc] shadow-[0_18px_40px_rgba(35,23,54,0.24)] transition hover:scale-105"
+                className="absolute left-8 top-1/2 flex h-[72px] w-[72px] -translate-y-1/2 items-center justify-center rounded-full bg-[#fff8ed]/96 text-[#a36f28] shadow-[0_18px_40px_rgba(35,23,12,0.26)] transition hover:scale-105"
                 aria-label="preview play"
                 style={{ textDecoration: "none" }}
               >
@@ -143,19 +152,19 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 등장인물 소개 영역임 */}
           <div className="mb-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
                 Characters
               </p>
-              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
                 등장인물 소개
               </h2>
             </div>
 
-            <p className="max-w-[560px] break-keep text-[15px] font-semibold leading-[1.95] text-[#786f85]">
+            <p className="max-w-[560px] break-keep text-[15px] font-semibold leading-[1.95] text-[#74624c]">
               낯선 황궁에서 서로 다른 목적과 시선으로 마주하게 되는 인물들입니다.
             </p>
           </div>
@@ -164,17 +173,17 @@ export default function GamePage() {
             {gameCharacters.map((character, index) => (
               <article
                 key={character.id}
-                className="relative rounded-[34px] border border-white/76 bg-white/72 p-6 shadow-[0_20px_60px_rgba(127,91,204,0.10)] backdrop-blur-xl"
+                className="relative rounded-[34px] border border-[#e2cdae] bg-[#fffaf2]/82 p-6 shadow-[0_20px_60px_rgba(88,59,25,0.10)] backdrop-blur-xl"
               >
                 {/* 등장인물 카드임 */}
                 <div className="relative">
                   <GameStorageImage
                     path={character.imagePath}
                     alt={`${character.name} 프로필 이미지`}
-                    className="aspect-[4/5] rounded-[28px] shadow-[0_16px_38px_rgba(93,65,141,0.18)]"
+                    className="aspect-[4/5] rounded-[28px] shadow-[0_16px_38px_rgba(88,59,25,0.16)]"
                   />
 
-                  <div className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-white/88 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#7f5bcc]">
+                  <div className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-[#fff8ed]/90 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#9a6a24]">
                     {character.label}
                   </div>
 
@@ -192,7 +201,7 @@ export default function GamePage() {
                 </div>
 
                 <div className="px-2 pb-2 pt-8">
-                  <p className="min-h-[84px] break-keep text-[14px] font-semibold leading-[1.9] text-[#776c87]">
+                  <p className="min-h-[84px] break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                     {character.desc}
                   </p>
 
@@ -200,7 +209,7 @@ export default function GamePage() {
                     {character.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex min-h-[30px] items-center rounded-full bg-[#f2ecff] px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#8b68d8]"
+                        className="inline-flex min-h-[30px] items-center rounded-full bg-[#efe1ca] px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#8a642f]"
                       >
                         #{tag}
                       </span>
@@ -212,21 +221,21 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 루트 선택 영역임 */}
           <div className="mb-16 flex items-end justify-between gap-6">
             <div>
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
                 Route Select
               </p>
-              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
                 루트 선택
               </h2>
             </div>
 
             <Link
               href="/sanctuary/game/route/kairen"
-              className="hidden min-h-[48px] items-center gap-2 rounded-full border border-[#e6d7fb] bg-white/72 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#8b68d8] shadow-sm sm:inline-flex"
+              className="hidden min-h-[48px] items-center gap-2 rounded-full border border-[#e2cdae] bg-[#fffaf2]/82 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#9a6a24] shadow-sm sm:inline-flex"
               style={{ textDecoration: "none" }}
             >
               전체 루트 보기
@@ -241,42 +250,42 @@ export default function GamePage() {
               return (
                 <article
                   key={route.id}
-                  className="group relative rounded-[32px] border border-white/76 bg-white/72 p-6 shadow-[0_18px_50px_rgba(127,91,204,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(127,91,204,0.16)]"
+                  className="group relative rounded-[32px] border border-[#e2cdae] bg-[#fffaf2]/82 p-6 shadow-[0_18px_50px_rgba(88,59,25,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(88,59,25,0.16)]"
                 >
                   {/* 루트 카드임 */}
                   <div className="relative">
                     <GameStorageImage
                       path={route.imagePath}
                       alt={`${route.title} 이미지`}
-                      className="aspect-[16/10] rounded-[26px] shadow-[0_14px_34px_rgba(93,65,141,0.16)]"
+                      className="aspect-[16/10] rounded-[26px] shadow-[0_14px_34px_rgba(88,59,25,0.16)]"
                     />
 
-                    <span className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#7f5bcc]">
+                    <span className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-[#fff8ed]/90 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#9a6a24]">
                       {route.tag}
                     </span>
 
-                    <div className="absolute bottom-4 right-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/90 text-[#8b68d8] shadow-md">
+                    <div className="absolute bottom-4 right-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 bg-[#fff8ed]/92 text-[#9a6a24] shadow-md">
                       {route.status === "Locked" ? <Lock size={17} /> : <Crown size={17} />}
                     </div>
                   </div>
 
                   <div className="flex min-h-[230px] flex-col px-2 pb-2 pt-8">
-                    <p className="text-[12px] font-black uppercase leading-[1.5] tracking-[0.18em] text-[#a18dbb]">
+                    <p className="text-[12px] font-black uppercase leading-[1.5] tracking-[0.18em] text-[#ad8b58]">
                       0{index + 1}
                     </p>
 
-                    <h3 className="mt-3 break-keep text-[24px] font-black leading-[1.3] tracking-[-0.03em] text-[#30283b]">
+                    <h3 className="mt-3 break-keep text-[24px] font-black leading-[1.3] tracking-[-0.03em] text-[#2f261c]">
                       {route.title}
                     </h3>
 
-                    <p className="mt-5 min-h-[80px] break-keep text-[14px] font-semibold leading-[1.9] text-[#776c87]">
+                    <p className="mt-5 min-h-[80px] break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                       {route.desc}
                     </p>
 
                     {isActiveRoute ? (
                       <Link
                         href={`/sanctuary/game/route/${route.id}`}
-                        className="mt-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white/82 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#8b68d8] shadow-sm transition group-hover:bg-[#8b68d8] group-hover:text-white"
+                        className="mt-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#fff8ed]/88 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#9a6a24] shadow-sm transition group-hover:bg-[#b9893e] group-hover:text-white"
                         style={{ textDecoration: "none" }}
                       >
                         {route.status}
@@ -286,7 +295,7 @@ export default function GamePage() {
                       <button
                         type="button"
                         disabled
-                        className="mt-auto inline-flex min-h-[48px] cursor-default items-center justify-center gap-2 rounded-full bg-white/62 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#9e91ae] shadow-sm"
+                        className="mt-auto inline-flex min-h-[48px] cursor-default items-center justify-center gap-2 rounded-full bg-[#efe1ca]/72 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#9d8972] shadow-sm"
                       >
                         {route.status}
                         <ArrowRight size={14} />
@@ -299,13 +308,13 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 게임 특징 영역임 */}
           <div className="mb-16">
-            <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+            <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
               Game Features
             </p>
-            <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+            <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
               게임 특징
             </h2>
           </div>
@@ -317,17 +326,17 @@ export default function GamePage() {
               return (
                 <div
                   key={feature.title}
-                  className="flex min-h-[146px] items-center gap-6 rounded-[30px] border border-[#eee6fb] bg-white/70 px-7 py-7 shadow-[0_16px_42px_rgba(127,91,204,0.07)]"
+                  className="flex min-h-[146px] items-center gap-6 rounded-[30px] border border-[#e2cdae] bg-[#fffaf2]/76 px-7 py-7 shadow-[0_16px_42px_rgba(88,59,25,0.07)]"
                 >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f2ecff] text-[#8b68d8]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#efe1ca] text-[#9a6a24]">
                     <Icon size={24} />
                   </div>
 
                   <div>
-                    <h3 className="break-keep text-[17px] font-black leading-[1.35] text-[#30283b]">
+                    <h3 className="break-keep text-[17px] font-black leading-[1.35] text-[#2f261c]">
                       {feature.title}
                     </h3>
-                    <p className="mt-3 break-keep text-[13px] font-semibold leading-[1.8] text-[#81758f]">
+                    <p className="mt-3 break-keep text-[13px] font-semibold leading-[1.8] text-[#74624c]">
                       {feature.desc}
                     </p>
                   </div>
@@ -337,30 +346,30 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 스토리 미리보기 영역임 */}
           <div className="mb-16">
-            <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+            <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
               Story Preview
             </p>
-            <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+            <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
               스토리 미리보기
             </h2>
           </div>
 
           <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr]">
-            <article className="rounded-[36px] border border-white/76 bg-white/72 p-7 shadow-[0_20px_60px_rgba(127,91,204,0.10)] backdrop-blur-xl sm:p-8">
+            <article className="rounded-[36px] border border-[#e2cdae] bg-[#fffaf2]/82 p-7 shadow-[0_20px_60px_rgba(88,59,25,0.10)] backdrop-blur-xl sm:p-8">
               <div className="mb-9 flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#9b78e5]">
+                  <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#b9893e]">
                     Latest Chapter
                   </p>
-                  <h3 className="mt-3 break-keep text-[30px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[36px]">
+                  <h3 className="mt-3 break-keep text-[30px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[36px]">
                     최신 챕터 미리보기
                   </h3>
                 </div>
 
-                <span className="inline-flex min-h-[38px] items-center rounded-full bg-[#f2ecff] px-4 py-2 text-[12px] font-black leading-[1.3] text-[#8b68d8]">
+                <span className="inline-flex min-h-[38px] items-center rounded-full bg-[#efe1ca] px-4 py-2 text-[12px] font-black leading-[1.3] text-[#8a642f]">
                   Chapter 01
                 </span>
               </div>
@@ -370,12 +379,12 @@ export default function GamePage() {
                   <GameStorageImage
                     path={firstEpisode.thumbnailPath}
                     alt={`${firstEpisode.title} 썸네일`}
-                    className="aspect-[16/10] rounded-[28px] shadow-[0_14px_34px_rgba(93,65,141,0.16)]"
+                    className="aspect-[16/10] rounded-[28px] shadow-[0_14px_34px_rgba(88,59,25,0.16)]"
                   />
 
                   <Link
                     href={`/sanctuary/game/play/${firstEpisode.id}`}
-                    className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/94 text-[#7f5bcc] shadow-lg"
+                    className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#fff8ed]/94 text-[#a36f28] shadow-lg"
                     aria-label="chapter play"
                     style={{ textDecoration: "none" }}
                   >
@@ -392,20 +401,20 @@ export default function GamePage() {
                   </div>
                 </div>
 
-                <div className="flex min-h-[290px] flex-col justify-between rounded-[28px] border border-[#eee6fb] bg-white/60 p-7">
+                <div className="flex min-h-[290px] flex-col justify-between rounded-[28px] border border-[#e2cdae] bg-[#fff8ed]/64 p-7">
                   <div>
-                    <h3 className="break-keep text-[26px] font-black leading-[1.3] tracking-[-0.03em] text-[#30283b]">
+                    <h3 className="break-keep text-[26px] font-black leading-[1.3] tracking-[-0.03em] text-[#2f261c]">
                       {firstEpisode.title}
                     </h3>
 
-                    <p className="mt-5 break-keep text-[14px] font-semibold leading-[1.9] text-[#786f85]">
+                    <p className="mt-5 break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                       {firstEpisode.desc}
                     </p>
                   </div>
 
                   <Link
                     href={`/sanctuary/game/play/${firstEpisode.id}`}
-                    className="mt-8 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#9b78e5] to-[#7f5bcc] px-5 py-2 text-[14px] font-black leading-[1.3] text-white shadow-[0_12px_26px_rgba(127,91,204,0.22)]"
+                    className="mt-8 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#d7a04a] to-[#a86f25] px-5 py-2 text-[14px] font-black leading-[1.3] text-white shadow-[0_12px_26px_rgba(168,111,37,0.22)]"
                     style={{ textDecoration: "none" }}
                   >
                     이어보기
@@ -415,46 +424,46 @@ export default function GamePage() {
               </div>
             </article>
 
-            <article className="rounded-[36px] border border-white/76 bg-white/72 p-7 shadow-[0_20px_60px_rgba(127,91,204,0.10)] backdrop-blur-xl sm:p-8">
+            <article className="rounded-[36px] border border-[#e2cdae] bg-[#fffaf2]/82 p-7 shadow-[0_20px_60px_rgba(88,59,25,0.10)] backdrop-blur-xl sm:p-8">
               {/* 선택지 예시 영역임 */}
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#b9893e]">
                 Choice Moment
               </p>
 
-              <h3 className="mt-3 break-keep text-[30px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[36px]">
+              <h3 className="mt-3 break-keep text-[30px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[36px]">
                 선택의 순간
               </h3>
 
-              <p className="mt-6 break-keep text-[14px] font-semibold leading-[1.9] text-[#786f85]">
+              <p className="mt-6 break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                 선택은 이야기를 갈라놓는 과장된 장치가 아니라, 장면의 감정 흐름을 따라가는 방식입니다.
               </p>
 
               <div className="mt-12 space-y-5">
                 <button
                   type="button"
-                  className="flex min-h-[62px] w-full items-center justify-between rounded-[24px] border border-[#e8ddfb] bg-white/76 px-6 py-4 text-left shadow-sm"
+                  className="flex min-h-[62px] w-full items-center justify-between rounded-[24px] border border-[#e2cdae] bg-[#fff8ed]/82 px-6 py-4 text-left shadow-sm"
                 >
-                  <span className="break-keep text-[15px] font-black leading-[1.4] text-[#30283b]">
+                  <span className="break-keep text-[15px] font-black leading-[1.4] text-[#2f261c]">
                     그의 말을 믿는다
                   </span>
-                  <ArrowRight size={17} className="shrink-0 text-[#8b68d8]" />
+                  <ArrowRight size={17} className="shrink-0 text-[#9a6a24]" />
                 </button>
 
                 <button
                   type="button"
-                  className="flex min-h-[62px] w-full items-center justify-between rounded-[24px] border border-[#e8ddfb] bg-white/50 px-6 py-4 text-left shadow-sm"
+                  className="flex min-h-[62px] w-full items-center justify-between rounded-[24px] border border-[#e2cdae] bg-[#fff8ed]/54 px-6 py-4 text-left shadow-sm"
                 >
-                  <span className="break-keep text-[15px] font-black leading-[1.4] text-[#30283b]">
+                  <span className="break-keep text-[15px] font-black leading-[1.4] text-[#2f261c]">
                     거리를 둔다
                   </span>
-                  <ArrowRight size={17} className="shrink-0 text-[#8b68d8]" />
+                  <ArrowRight size={17} className="shrink-0 text-[#9a6a24]" />
                 </button>
               </div>
 
-              <div className="mt-12 rounded-[26px] bg-[#f4edff]/72 p-7">
+              <div className="mt-12 rounded-[26px] bg-[#efe1ca]/72 p-7">
                 <div className="flex items-start gap-3">
-                  <Eye size={20} className="mt-1 shrink-0 text-[#8b68d8]" />
-                  <p className="break-keep text-[14px] font-semibold leading-[1.9] text-[#746985]">
+                  <Eye size={20} className="mt-1 shrink-0 text-[#9a6a24]" />
+                  <p className="break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                     선택은 장면 속 감정과 시선을 따라가며 이야기를 더 깊게 읽는 방식이 됩니다.
                   </p>
                 </div>
@@ -463,14 +472,14 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 에피소드 카드 목록 영역임 */}
           <div className="mb-16 flex items-end justify-between gap-6">
             <div>
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
                 Episodes
               </p>
-              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
                 게임 에피소드
               </h2>
             </div>
@@ -483,37 +492,37 @@ export default function GamePage() {
               return (
                 <article
                   key={episode.id}
-                  className="rounded-[34px] border border-white/76 bg-white/72 p-6 shadow-[0_18px_50px_rgba(127,91,204,0.10)] backdrop-blur-xl"
+                  className="rounded-[34px] border border-[#e2cdae] bg-[#fffaf2]/82 p-6 shadow-[0_18px_50px_rgba(88,59,25,0.10)] backdrop-blur-xl"
                 >
                   <div className="relative">
                     <GameStorageImage
                       path={episode.thumbnailPath}
                       alt={`${episode.title} 썸네일`}
-                      className="aspect-[16/10] rounded-[26px] shadow-[0_14px_34px_rgba(93,65,141,0.16)]"
+                      className="aspect-[16/10] rounded-[26px] shadow-[0_14px_34px_rgba(88,59,25,0.16)]"
                     />
 
-                    <span className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#7f5bcc]">
+                    <span className="absolute left-4 top-4 inline-flex min-h-[30px] items-center rounded-full bg-[#fff8ed]/90 px-3 py-1.5 text-[11px] font-black leading-[1.3] text-[#9a6a24]">
                       {episode.status}
                     </span>
 
-                    <div className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/92 text-[#7f5bcc] shadow-md">
+                    <div className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#fff8ed]/92 text-[#9a6a24] shadow-md">
                       {isPlayable ? <Film size={20} /> : <Lock size={20} />}
                     </div>
                   </div>
 
                   <div className="px-3 pb-3 pt-8">
-                    <h3 className="break-keep text-[23px] font-black leading-[1.3] tracking-[-0.025em] text-[#2f2938]">
+                    <h3 className="break-keep text-[23px] font-black leading-[1.3] tracking-[-0.025em] text-[#2f261c]">
                       {episode.title}
                     </h3>
 
-                    <p className="mt-5 min-h-[76px] break-keep text-[14px] font-semibold leading-[1.9] text-[#7a7088]">
+                    <p className="mt-5 min-h-[76px] break-keep text-[14px] font-semibold leading-[1.9] text-[#74624c]">
                       {episode.desc}
                     </p>
 
                     {isPlayable ? (
                       <Link
                         href={`/sanctuary/game/play/${episode.id}`}
-                        className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#f2ecff] px-5 py-2 text-[14px] font-black leading-[1.3] text-[#7f5bcc] transition hover:bg-[#8b68d8] hover:text-white"
+                        className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#efe1ca] px-5 py-2 text-[14px] font-black leading-[1.3] text-[#8a642f] transition hover:bg-[#b9893e] hover:text-white"
                         style={{ textDecoration: "none" }}
                       >
                         재생하기
@@ -522,7 +531,7 @@ export default function GamePage() {
                       <button
                         type="button"
                         disabled
-                        className="mt-8 inline-flex min-h-[48px] w-full cursor-default items-center justify-center rounded-full bg-[#f2ecff]/70 px-5 py-2 text-[14px] font-black leading-[1.3] text-[#9e91ae]"
+                        className="mt-8 inline-flex min-h-[48px] w-full cursor-default items-center justify-center rounded-full bg-[#efe1ca]/70 px-5 py-2 text-[14px] font-black leading-[1.3] text-[#9d8972]"
                       >
                         Coming Soon
                       </button>
@@ -534,21 +543,21 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/72 bg-white/42 px-6 py-16 shadow-[0_28px_80px_rgba(127,91,204,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-[#fff8ed]/72 px-6 py-16 shadow-[0_28px_80px_rgba(88,59,25,0.08)] backdrop-blur-xl sm:px-8 sm:py-[72px] lg:px-12 lg:py-20">
           {/* CG 갤러리 영역임 */}
           <div className="mb-16 flex items-end justify-between gap-6">
             <div>
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.24em] text-[#b9893e]">
                 CG Gallery
               </p>
-              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
                 CG 갤러리
               </h2>
             </div>
 
             <Link
               href="/sanctuary/game/gallery"
-              className="hidden min-h-[48px] items-center gap-2 rounded-full border border-[#e6d7fb] bg-white/72 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#8b68d8] shadow-sm sm:inline-flex"
+              className="hidden min-h-[48px] items-center gap-2 rounded-full border border-[#e2cdae] bg-[#fffaf2]/82 px-5 py-2 text-[13px] font-black leading-[1.3] text-[#9a6a24] shadow-sm sm:inline-flex"
               style={{ textDecoration: "none" }}
             >
               전체 보기
@@ -567,8 +576,10 @@ export default function GamePage() {
                 <GameStorageImage
                   path={item.imagePath}
                   alt={`${item.title} CG 이미지`}
-                  className="aspect-[16/9] min-h-[210px] rounded-[28px] shadow-[0_14px_32px_rgba(93,65,141,0.16)]"
+                  className="aspect-[16/9] min-h-[210px] rounded-[28px] shadow-[0_14px_32px_rgba(88,59,25,0.16)]"
                 />
+
+                <div className="pointer-events-none absolute inset-0 rounded-[28px] bg-[linear-gradient(180deg,rgba(47,38,28,0)_42%,rgba(47,38,28,0.58)_100%)]" />
 
                 <p className="absolute bottom-6 left-6 break-keep text-[16px] font-black leading-[1.35] text-white">
                   {item.title}
@@ -578,24 +589,24 @@ export default function GamePage() {
           </div>
         </section>
 
-        <section className="rounded-[48px] border border-white/76 bg-gradient-to-r from-white/82 via-[#f3eaff]/82 to-white/72 px-8 py-16 shadow-[0_24px_72px_rgba(127,91,204,0.11)] backdrop-blur-xl sm:px-10 sm:py-[72px] lg:px-12 lg:py-20">
+        <section className="rounded-[48px] border border-[#e2cdae] bg-gradient-to-r from-[#fffaf2]/88 via-[#f4eadb]/88 to-[#fff8ed]/78 px-8 py-16 shadow-[0_24px_72px_rgba(88,59,25,0.11)] backdrop-blur-xl sm:px-10 sm:py-[72px] lg:px-12 lg:py-20">
           {/* 하단 CTA 영역임 */}
           <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#9b78e5]">
+              <p className="text-[13px] font-black uppercase leading-[1.5] tracking-[0.22em] text-[#b9893e]">
                 Start Now
               </p>
-              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#30283b] sm:text-[42px]">
+              <h2 className="mt-4 break-keep text-[34px] font-black leading-[1.25] tracking-[-0.03em] text-[#2f261c] sm:text-[42px]">
                 지금, 당신의 이야기를 시작하세요
               </h2>
-              <p className="mt-6 break-keep text-[15px] font-semibold leading-[1.9] text-[#786f85]">
+              <p className="mt-6 break-keep text-[15px] font-semibold leading-[1.9] text-[#74624c]">
                 황궁의 문이 열리고, 첫 선택이 이야기를 움직입니다.
               </p>
             </div>
 
             <Link
               href="/sanctuary/game/play/ep-01"
-              className="inline-flex min-h-[60px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#9b78e5] to-[#7f5bcc] px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-white shadow-[0_16px_34px_rgba(127,91,204,0.28)] transition hover:opacity-95"
+              className="inline-flex min-h-[60px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#d7a04a] to-[#a86f25] px-9 py-3 text-[16px] font-extrabold leading-[1.3] text-white shadow-[0_16px_34px_rgba(168,111,37,0.28)] transition hover:opacity-95"
               style={{ textDecoration: "none" }}
             >
               <Play size={19} fill="currentColor" />
