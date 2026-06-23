@@ -616,5 +616,5 @@ export default function GamePage() {
         </section>
       </div>
     </div>
-  );
+  ); 
 }
