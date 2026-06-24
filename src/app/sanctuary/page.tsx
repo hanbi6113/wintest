@@ -5,13 +5,12 @@
 // 기존 영상/시리즈 썸네일은 Firebase Storage에서 그대로 불러오고,
 // 새로 제작한 정적 이미지는 히어로, 이동 카드, 최신 업데이트 카드에만 사용함.
 
-"use client"; // 이 파일이 브라우저에서 동작하는 클라이언트 컴포넌트임
+"use client";
 
-import { useEffect, useMemo, useState } from "react"; // 썸네일 URL 비동기 로딩과 메타데이터 매핑에 사용함
-import Link from "next/link"; // 페이지 이동 링크를 만들기 위해 사용함
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
   Castle,
   ChevronLeft,
   ChevronRight,
@@ -19,14 +18,14 @@ import {
   ImageIcon,
   Play,
   Shield,
-} from "lucide-react"; // 홈 화면 아이콘을 사용함
-import { useLanguage } from "@/contexts/LanguageContext"; // 현재 언어 값을 가져오기 위해 사용함
-import { seriesVideos, type SeriesVideoItem } from "@/data/series-videos"; // 시리즈 영상 데이터를 사용함
-import { seriesIPs } from "@/data/series-ips"; // 시리즈 IP 메타데이터를 사용함
-import { getStorageUrlCached } from "@/lib/thumbnail-cache"; // Firebase Storage 썸네일 URL 캐시 함수를 사용함
+} from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { seriesVideos, type SeriesVideoItem } from "@/data/series-videos";
+import { seriesIPs } from "@/data/series-ips";
+import { getStorageUrlCached } from "@/lib/thumbnail-cache";
 
-type FeaturedFilm = SeriesVideoItem & { thumbnailUrl: string }; // 썸네일 URL이 채워진 영상 타입임
-type Locale = "ko" | "en"; // 현재 지원 언어 타입임
+type FeaturedFilm = SeriesVideoItem & { thumbnailUrl: string };
+type Locale = "ko" | "en";
 
 const staticImages = {
   hero: "/images/redesign/home-hero.png",
@@ -36,7 +35,7 @@ const staticImages = {
   latest01: "/images/redesign/latest-01.png",
   latest02: "/images/redesign/latest-02.png",
   latest03: "/images/redesign/latest-03.png",
-};// Home에서 사용할 정적 이미지 경로임
+};
 
 const homeText = {
   ko: {
@@ -67,7 +66,7 @@ const homeText = {
     loading: "Loading videos...",
     empty: "No recommended series available.",
   },
-}; // Home 페이지 문구 데이터임
+};
 
 const shortcutCards = [
   {
@@ -91,7 +90,7 @@ const shortcutCards = [
     icon: Shield,
     image: staticImages.gameShortcut,
   },
-]; // Home 중간 이동 카드 데이터임
+];
 
 const latestItems = [
   {
@@ -115,232 +114,230 @@ const latestItems = [
     date: "2024.05.01",
     image: staticImages.latest03,
   },
-]; // 최신 업데이트 임시 데이터임
+];
 
 export default function SanctuaryPage() {
-  const { lang } = useLanguage(); // 현재 언어 값을 가져옴
-  const locale: Locale = lang === "en" ? "en" : "ko"; // 현재 언어를 안전한 타입으로 정리함
-  const copy = homeText[locale]; // 현재 언어에 맞는 문구를 선택함
+  const { lang } = useLanguage();
+  const locale: Locale = lang === "en" ? "en" : "ko";
+  const copy = homeText[locale];
 
-  const [films, setFilms] = useState<FeaturedFilm[]>([]); // 기존 영상 썸네일이 포함된 추천 시리즈 목록을 저장함
-  const [isFilmsLoading, setIsFilmsLoading] = useState(true); // 추천 시리즈 로딩 상태를 저장함
+  const [films, setFilms] = useState<FeaturedFilm[]>([]);
+  const [isFilmsLoading, setIsFilmsLoading] = useState(true);
 
   useEffect(() => {
-  const wideVideos = seriesVideos.filter((video) => video.aspectRatio === "16:9"); // 16:9 영상 목록을 우선 사용함
-  const homeVideos = (wideVideos.length >= 4 ? wideVideos : seriesVideos).slice(0, 4); // 16:9 영상이 4개 미만이면 전체 영상에서 4개를 채움
+    const wideVideos = seriesVideos.filter((video) => video.aspectRatio === "16:9");
+    const homeVideos = (wideVideos.length >= 4 ? wideVideos : seriesVideos).slice(0, 4);
 
-  Promise.all(
-    homeVideos.map(async (video) => ({
-      ...video,
-      thumbnailUrl: await getStorageUrlCached(video.thumbnailPath),
-    })),
-  )
-    .then((result) => setFilms(result))
-    .finally(() => setIsFilmsLoading(false));
-}, []); // 최초 진입 시 Firebase Storage 썸네일 URL을 가져옴
+    Promise.all(
+      homeVideos.map(async (video) => ({
+        ...video,
+        thumbnailUrl: await getStorageUrlCached(video.thumbnailPath),
+      })),
+    )
+      .then((result) => setFilms(result))
+      .finally(() => setIsFilmsLoading(false));
+  }, []);
 
   const ipById = useMemo(() => {
     const map = new Map<string, (typeof seriesIPs)[number]>();
     for (const ip of seriesIPs) map.set(ip.id, ip);
     return map;
-  }, []); // IP 메타데이터를 빠르게 찾기 위한 Map을 만듦
+  }, []);
 
-  const recommendedFilms = films.slice(0, 4); // 추천 시리즈에는 앞 4개만 표시함
-  const originalFilms = films.slice(0, 4); // 오리지널 섹션에도 앞 4개를 임시 사용함
+  const recommendedFilms = films.slice(0, 4);
+  const originalFilms = films.slice(0, 4);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1500px] flex-col px-7 pb-12 pt-8 lg:px-12">
-      {/* Home 페이지 전체 컨테이너임 */}
-      <section
-        className="relative min-h-[520px] overflow-hidden rounded-[18px] border border-[#d8c3a4] bg-[#2f261c] shadow-[0_24px_70px_rgba(65,45,22,0.18)]"
-        style={{
-          backgroundImage: `linear-gradient(90deg, rgba(18,16,13,0.88) 0%, rgba(18,16,13,0.64) 38%, rgba(18,16,13,0.16) 72%), url(${staticImages.hero})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        {/* 메인 히어로 배너 영역임 */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_8%,rgba(255,233,190,0.36),rgba(255,233,190,0)_36%)]" />
+    <div className="relative isolate flex w-full justify-center overflow-hidden bg-[#fbf6ed] px-6 pb-12 pt-8 text-[#211b15] sm:px-8 lg:px-10">
+      {/* Home 페이지 전체를 Game 페이지처럼 가운데로 밀어주는 바깥 래퍼임 */}
 
-        <button
-          type="button"
-          className="absolute left-6 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 lg:flex"
-          aria-label="Previous"
+      <div className="relative z-10 flex w-full max-w-[1560px] flex-col">
+        {/* 실제 Home 콘텐츠가 들어가는 안쪽 최대 폭 컨테이너임 */}
+        <section
+          className="relative min-h-[520px] overflow-hidden rounded-[18px] border border-[#d8c3a4] bg-[#2f261c] shadow-[0_24px_70px_rgba(65,45,22,0.18)]"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(18,16,13,0.88) 0%, rgba(18,16,13,0.64) 38%, rgba(18,16,13,0.16) 72%), url(${staticImages.hero})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
-          <ChevronLeft size={34} />
-        </button>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_8%,rgba(255,233,190,0.36),rgba(255,233,190,0)_36%)]" />
 
-        <button
-          type="button"
-          className="absolute right-6 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 lg:flex"
-          aria-label="Next"
-        >
-          <ChevronRight size={34} />
-        </button>
+          <button
+            type="button"
+            className="absolute left-6 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 lg:flex"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={34} />
+          </button>
 
-        <div className="relative z-10 flex min-h-[520px] max-w-[720px] flex-col justify-center px-10 py-16 lg:px-16">
-          {/* 히어로 텍스트 영역임 */}
-          <h1 className="break-keep text-[42px] font-light leading-[1.28] tracking-[-0.06em] text-white sm:text-[52px]">
-            {copy.heroTitleTop}
-            <br />
-            {copy.heroTitleBottom}
-          </h1>
+          <button
+            type="button"
+            className="absolute right-6 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 lg:flex"
+            aria-label="Next"
+          >
+            <ChevronRight size={34} />
+          </button>
 
-          <p className="mt-6 font-serif text-[48px] tracking-[0.18em] text-[#e7bd72] sm:text-[66px]">
-            {copy.heroLogo}
-          </p>
+          <div className="relative z-10 flex min-h-[520px] max-w-[720px] flex-col justify-center px-10 py-16 lg:px-16">
+            <h1 className="break-keep text-[42px] font-light leading-[1.28] tracking-[-0.06em] text-white sm:text-[52px]">
+              {copy.heroTitleTop}
+              <br />
+              {copy.heroTitleBottom}
+            </h1>
 
-          <p className="mt-5 break-keep text-[18px] font-medium leading-[1.8] text-white/86">
-            {copy.heroDesc}
-          </p>
+            <p className="mt-6 font-serif text-[48px] tracking-[0.18em] text-[#e7bd72] sm:text-[66px]">
+              {copy.heroLogo}
+            </p>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Link
-              href="/sanctuary/series"
-              className="inline-flex h-14 min-w-[220px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d7a04a] to-[#a86f25] px-7 text-[16px] font-black text-white shadow-[0_14px_30px_rgba(156,101,30,0.32)] transition hover:-translate-y-0.5"
-              style={{ textDecoration: "none" }}
-            >
-              <Play size={17} fill="currentColor" />
-              <span>{copy.watchNow}</span>
-            </Link>
+            <p className="mt-5 break-keep text-[18px] font-medium leading-[1.8] text-white/86">
+              {copy.heroDesc}
+            </p>
 
-            <Link
-              href="/sanctuary/world"
-              className="inline-flex h-14 min-w-[180px] items-center justify-center rounded-xl border border-[#e4c894] bg-black/18 px-7 text-[16px] font-black text-white transition hover:bg-white/10"
-              style={{ textDecoration: "none" }}
-            >
-              {copy.detail}
-            </Link>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="/sanctuary/series"
+                className="inline-flex h-14 min-w-[220px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d7a04a] to-[#a86f25] px-7 text-[16px] font-black text-white shadow-[0_14px_30px_rgba(156,101,30,0.32)] transition hover:-translate-y-0.5"
+                style={{ textDecoration: "none" }}
+              >
+                <Play size={17} fill="currentColor" />
+                <span>{copy.watchNow}</span>
+              </Link>
+
+              <Link
+                href="/sanctuary/world"
+                className="inline-flex h-14 min-w-[180px] items-center justify-center rounded-xl border border-[#e4c894] bg-black/18 px-7 text-[16px] font-black text-white transition hover:bg-white/10"
+                style={{ textDecoration: "none" }}
+              >
+                {copy.detail}
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
-          <span className="h-2.5 w-8 rounded-full bg-[#d7a04a]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
-        </div>
-      </section>
-
-      <section className="mt-9">
-        {/* 추천 시리즈 섹션임 */}
-        <SectionTitle title={copy.recommended} href="/sanctuary/series" label={copy.seeAll} />
-
-        {isFilmsLoading ? (
-          <LoadingBlock text={copy.loading} />
-        ) : recommendedFilms.length === 0 ? (
-          <LoadingBlock text={copy.empty} />
-        ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {recommendedFilms.map((video) => (
-              <SeriesCard key={video.id} video={video} ipById={ipById} locale={locale} />
-            ))}
+          <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+            <span className="h-2.5 w-8 rounded-full bg-[#d7a04a]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/65" />
           </div>
-        )}
-      </section>
+        </section>
 
-      <section className="mt-11">
-        {/* 오리지널 섹션임 */}
-        <SectionTitle title={copy.original} href="/sanctuary/series" label={copy.seeAll} />
+        <section className="mt-9">
+          <SectionTitle title={copy.recommended} href="/sanctuary/series" label={copy.seeAll} />
 
-        {isFilmsLoading ? (
-          <LoadingBlock text={copy.loading} />
-        ) : originalFilms.length === 0 ? (
-          <LoadingBlock text={copy.empty} />
-        ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {originalFilms.map((video, index) => (
-              <OriginalCard
-                key={`original-${video.id}`}
-                video={video}
-                ipById={ipById}
-                locale={locale}
-                isNew={index === 0}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+          {isFilmsLoading ? (
+            <LoadingBlock text={copy.loading} />
+          ) : recommendedFilms.length === 0 ? (
+            <LoadingBlock text={copy.empty} />
+          ) : (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {recommendedFilms.map((video) => (
+                <SeriesCard key={video.id} video={video} ipById={ipById} locale={locale} />
+              ))}
+            </div>
+          )}
+        </section>
 
-      <section className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {/* 갤러리, 세계관, 게임 이동 카드 영역임 */}
-        {shortcutCards.map((card) => {
-          const Icon = card.icon;
+        <section className="mt-11">
+          <SectionTitle title={copy.original} href="/sanctuary/series" label={copy.seeAll} />
 
-          return (
-            <Link
-              key={card.href}
-              href={card.href}
-              className="group grid min-h-[132px] grid-cols-[142px_1fr] overflow-hidden rounded-[18px] border border-[#e2cdae] bg-[#fff8ed] shadow-[0_14px_34px_rgba(88,59,25,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(88,59,25,0.12)]"
-              style={{ textDecoration: "none" }}
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={card.image}
-                  alt=""
-                  className="h-full min-h-[132px] w-full object-cover transition duration-500 group-hover:scale-105"
+          {isFilmsLoading ? (
+            <LoadingBlock text={copy.loading} />
+          ) : originalFilms.length === 0 ? (
+            <LoadingBlock text={copy.empty} />
+          ) : (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {originalFilms.map((video, index) => (
+                <OriginalCard
+                  key={`original-${video.id}`}
+                  video={video}
+                  ipById={ipById}
+                  locale={locale}
+                  isNew={index === 0}
                 />
-                <div className="absolute inset-0 bg-black/12" />
-              </div>
+              ))}
+            </div>
+          )}
+        </section>
 
-              <div className="flex items-center justify-between gap-4 p-6">
-                <div>
-                  <h3 className="text-[24px] font-black tracking-[-0.04em] text-[#4b351d]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 break-keep text-[14px] font-medium leading-[1.55] text-[#826d55]">
-                    {card.desc}
-                  </p>
+        <section className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {shortcutCards.map((card) => {
+            const Icon = card.icon;
+
+            return (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group grid min-h-[132px] grid-cols-[142px_1fr] overflow-hidden rounded-[18px] border border-[#e2cdae] bg-[#fff8ed] shadow-[0_14px_34px_rgba(88,59,25,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(88,59,25,0.12)]"
+                style={{ textDecoration: "none" }}
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={card.image}
+                    alt=""
+                    className="h-full min-h-[132px] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/12" />
                 </div>
 
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d7bd92] text-[#a36f28] transition group-hover:bg-[#b9893e] group-hover:text-white">
-                  <Icon size={20} />
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </section>
+                <div className="flex items-center justify-between gap-4 p-6">
+                  <div>
+                    <h3 className="text-[24px] font-black tracking-[-0.04em] text-[#4b351d]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 break-keep text-[14px] font-medium leading-[1.55] text-[#826d55]">
+                      {card.desc}
+                    </p>
+                  </div>
 
-      <section className="mt-10">
-        {/* 최신 업데이트 섹션임 */}
-        <SectionTitle title={copy.latest} href="/sanctuary/series" label={copy.seeAll} />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d7bd92] text-[#a36f28] transition group-hover:bg-[#b9893e] group-hover:text-white">
+                    <Icon size={20} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </section>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {latestItems.map((item) => (
-            <article
-              key={item.title}
-              className="grid grid-cols-[112px_1fr] gap-5 rounded-[18px] border border-[#e2cdae] bg-[#fff8ed] p-4 shadow-[0_14px_34px_rgba(88,59,25,0.07)]"
-            >
-              <div className="min-h-[106px] overflow-hidden rounded-[12px] bg-[#3a2a19]">
-                <img
-                  src={item.image}
-                  alt=""
-                  className="h-full min-h-[106px] w-full object-cover"
-                />
-              </div>
+        <section className="mt-10">
+          <SectionTitle title={copy.latest} href="/sanctuary/series" label={copy.seeAll} />
 
-              <div className="min-w-0 py-1">
-                <span className="inline-flex rounded-full bg-[#efe2ce] px-3 py-1 text-[12px] font-black text-[#9a6a24]">
-                  {item.tag}
-                </span>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {latestItems.map((item) => (
+              <article
+                key={item.title}
+                className="grid grid-cols-[112px_1fr] gap-5 rounded-[18px] border border-[#e2cdae] bg-[#fff8ed] p-4 shadow-[0_14px_34px_rgba(88,59,25,0.07)]"
+              >
+                <div className="min-h-[106px] overflow-hidden rounded-[12px] bg-[#3a2a19]">
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="h-full min-h-[106px] w-full object-cover"
+                  />
+                </div>
 
-                <h3 className="mt-2 break-keep text-[17px] font-black leading-[1.45] text-[#34291d]">
-                  {item.title}
-                </h3>
+                <div className="min-w-0 py-1">
+                  <span className="inline-flex rounded-full bg-[#efe2ce] px-3 py-1 text-[12px] font-black text-[#9a6a24]">
+                    {item.tag}
+                  </span>
 
-                <p className="mt-1 line-clamp-2 text-[13px] font-medium leading-[1.5] text-[#76634e]">
-                  {item.desc}
-                </p>
+                  <h3 className="mt-2 break-keep text-[17px] font-black leading-[1.45] text-[#34291d]">
+                    {item.title}
+                  </h3>
 
-                <p className="mt-3 text-[13px] font-medium text-[#8f7a64]">
-                  {item.date}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                  <p className="mt-1 line-clamp-2 text-[13px] font-medium leading-[1.5] text-[#76634e]">
+                    {item.desc}
+                  </p>
+
+                  <p className="mt-3 text-[13px] font-medium text-[#8f7a64]">
+                    {item.date}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

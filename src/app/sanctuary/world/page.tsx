@@ -1,17 +1,18 @@
 // src/app/sanctuary/world/page.tsx
 //
 // WINKADIA World 페이지임.
-// 디자인 시안 기준으로 세계관 아카이브, 세계 개요, 대륙 지도, 주요 국가/세력,
+// 사진 시안 기준으로 세계관 아카이브, 세계 개요, 대륙 지도, 주요 국가/세력,
 // 역사 연대표, 마법과 상징, 유물과 유산, 시스템과 법칙, 세계 구조도,
 // 용어 사전/키워드, 자주 묻는 질문 섹션을 구성함.
-// 국가 카드의 문장 아이콘은 사진과 텍스트 사이 실제 여백 안에 배치해 글자를 가리지 않게 처리함.
+// 국가 카드 이미지는 장식 이미지로 처리해서 사진 위에 국가명이 alt 텍스트로 뜨지 않게 함.
+// 국가 카드의 실제 제목은 로고 밑으로 충분히 내려오게 처리함.
 
-"use client"; // 브라우저에서 동작하는 클라이언트 컴포넌트로 사용함
+"use client";
 
-import Link from "next/link"; // 페이지 내부 이동과 링크 버튼을 만들기 위해 사용함
-import { ChevronRight } from "lucide-react"; // 오른쪽 화살표 아이콘을 사용함
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
-const imageRoot = "/images/redesign/world"; // World 페이지 정적 이미지 기본 경로임
+const imageRoot = "/images/redesign/world";
 
 const images = {
   hero: "/images/redesign/home-hero.png",
@@ -25,14 +26,14 @@ const images = {
   relic: `${imageRoot}/relic.png`,
   system: `${imageRoot}/system-law.png`,
   structure: `${imageRoot}/structure-map.png`,
-}; // World 페이지에서 사용할 이미지 경로 모음임
+};
 
 const stats = [
   { value: "5", label: "대륙" },
   { value: "18", label: "왕국 & 도시" },
   { value: "27", label: "주요 세력" },
   { value: "∞", label: "이야기의 가능성" },
-]; // 세계 개요 통계 데이터임
+];
 
 const countries = [
   {
@@ -70,7 +71,7 @@ const countries = [
     image: images.hosd,
     emblem: "⚒",
   },
-]; // 주요 국가/세력 카드 데이터임
+];
 
 const timeline = [
   {
@@ -98,17 +99,17 @@ const timeline = [
     title: "현재 연대",
     desc: "새로운 선택의 시작, 운명의 이야기가 시작됨.",
   },
-]; // 역사 연대표 데이터임
+];
 
 const loreCards = [
   {
     title: "마법과 상징",
-    desc: "마법의 원리와 속성, 상징과 문장 그리고 이를 사용하는 방식에 대해 기록된 사서.",
+    desc: "마법의 원리와 속성, 상징과 문장. 그리고 이를 사용하는 방식에 대해 기록된 사서.",
     image: images.magic,
   },
   {
     title: "유물과 유산",
-    desc: "고대 문명과 영웅의 유물이 지닌 힘과 의미, 그리고 그 유산의 기록을 확인하세요.",
+    desc: "고대 문명과 영웅의 유물이 지닌 힘과 의미. 그리고 그 유산의 기록을 확인하세요.",
     image: images.relic,
   },
   {
@@ -116,7 +117,7 @@ const loreCards = [
     desc: "세계의 질서와 마법, 시간, 운명의 상호작용 등 법칙을 설명합니다.",
     image: images.system,
   },
-]; // 하단 설명형 카드 데이터임
+];
 
 const keywords = [
   "아카이아",
@@ -127,19 +128,18 @@ const keywords = [
   "고대 유산",
   "신의 계시",
   "기사단",
-]; // 용어 사전 키워드 데이터임
+];
 
 const faqs = [
   "윙카디아의 시간 흐름은 어떻게 되나요?",
   "마법은 누가 사용할 수 있나요?",
   "다섯 대륙은 어떻게 이어져 있나요?",
   "이야기의 배경 연도는 어디서 볼 수 있나요?",
-]; // FAQ 데이터임
+];
 
 export default function WorldPage() {
   return (
-    <div className="relative isolate w-full overflow-hidden bg-[#fbf6ed] text-[#211b15]">
-      {/* 페이지 전체 배경 영역임 */}
+    <div className="relative isolate flex w-full justify-center overflow-hidden bg-[#fbf6ed] px-6 pb-20 pt-6 text-[#211b15] sm:px-8 lg:px-10">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#fbf6ed_0%,#fff8ed_44%,#f4eadb_100%)]" />
         <div className="absolute left-[-180px] top-[-260px] h-[620px] w-[620px] rounded-full bg-[#ead6b7]/80 blur-[150px]" />
@@ -147,68 +147,65 @@ export default function WorldPage() {
         <div className="absolute bottom-[-240px] left-[20%] h-[520px] w-[520px] rounded-full bg-[#e6d4b9]/75 blur-[150px]" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1500px] px-7 pb-14 pt-8 lg:px-12">
-        {/* 상단 히어로 영역임 */}
+      <div className="relative z-10 w-full max-w-[1500px]">
         <section
-          className="relative min-h-[345px] overflow-hidden rounded-[18px] border border-[#d8c3a4] bg-[#2f261c] shadow-[0_24px_70px_rgba(65,45,22,0.18)]"
+          className="relative min-h-[355px] overflow-hidden rounded-[18px] border border-[#d8c3a4] bg-[#2f261c] shadow-[0_24px_70px_rgba(65,45,22,0.18)]"
           style={{
             backgroundImage: `url(${images.hero})`,
-            backgroundPosition: "center",
+            backgroundPosition: "center 46%",
             backgroundSize: "cover",
           }}
         >
-          {/* 사진은 선명하게 두고 왼쪽 텍스트 영역에만 자연스러운 어두운 그라데이션을 올림 */}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,16,13,0.88)_0%,rgba(18,16,13,0.64)_34%,rgba(18,16,13,0.24)_58%,rgba(18,16,13,0.04)_100%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_6%,rgba(255,223,160,0.28),rgba(255,223,160,0)_36%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,10,8,0.86)_0%,rgba(12,10,8,0.62)_32%,rgba(12,10,8,0.20)_58%,rgba(12,10,8,0.02)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_8%,rgba(255,223,160,0.26),rgba(255,223,160,0)_36%)]" />
 
-          <div className="relative z-10 flex min-h-[345px] max-w-[680px] flex-col justify-center px-10 py-12 lg:px-14">
-            <p className="font-serif text-[26px] tracking-[0.22em] text-white">
+          <div className="relative z-10 flex min-h-[355px] max-w-[690px] flex-col justify-center px-12 py-14 lg:px-14">
+            <p className="font-serif text-[27px] tracking-[0.22em] text-white">
               WINKADIA
             </p>
 
-            <h1 className="mt-5 break-keep text-[46px] font-light leading-[1.16] tracking-[-0.06em] text-white sm:text-[58px]">
+            <h1 className="mt-5 break-keep text-[48px] font-light leading-[1.16] tracking-[-0.06em] text-white sm:text-[62px]">
               세계관 아카이브
             </h1>
 
-            <p className="mt-5 max-w-[520px] break-keep text-[17px] font-bold leading-[1.8] text-white/84">
+            <p className="mt-5 max-w-[560px] break-keep text-[18px] font-bold leading-[1.85] text-white/88">
               WINKADIA의 세계에 담긴 역사와 대륙, 국가, 인물, 마법의 모든 기록을 확인하세요.
             </p>
 
             <Link
               href="#overview"
-              className="mt-7 inline-flex h-12 w-fit items-center justify-center gap-2 rounded-lg border border-white/70 bg-black/18 px-6 text-[14px] font-black text-white transition hover:bg-white/12"
+              className="mt-8 inline-flex h-[54px] w-fit items-center justify-center gap-2 rounded-lg border border-white/78 bg-black/18 px-7 text-[15px] font-black text-white transition hover:bg-white/12"
               style={{ textDecoration: "none" }}
             >
               <span>세계 개요로 이동</span>
-              <ChevronRight size={17} />
+              <ChevronRight size={18} />
             </Link>
           </div>
         </section>
 
-        {/* 세계 개요 + 대륙 지도 영역임 */}
         <section
           id="overview"
-          className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[0.82fr_1.5fr]"
+          className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-[0.72fr_1.28fr]"
         >
-          <article className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/88 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
+          <article className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/88 p-8 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
             <SectionMiniTitle title="세계 개요" />
 
-            <p className="mt-4 break-keep text-[15px] font-bold leading-[1.8] text-[#5f4930]">
+            <p className="mt-5 break-keep text-[17px] font-bold leading-[1.85] text-[#5f4930]">
               창조신 아르카이아에 의해 탄생한 윙카디아. 대륙과 바다,
               다양한 종족과 국가가 얽히며 수천 년의 역사를 만들어왔습니다.
               이곳의 선택이 세계의 운명을 바꿉니다.
             </p>
 
-            <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-[12px] border border-[#ead8bd] bg-[#fffaf2] sm:grid-cols-4">
+            <div className="mt-9 grid grid-cols-2 overflow-hidden rounded-[13px] border border-[#ead8bd] bg-[#fffaf2] sm:grid-cols-4">
               {stats.map((item) => (
                 <div
                   key={item.label}
-                  className="flex min-h-[82px] flex-col items-center justify-center border-b border-r border-[#ead8bd] last:border-r-0 sm:border-b-0"
+                  className="flex min-h-[96px] flex-col items-center justify-center border-b border-r border-[#ead8bd] last:border-r-0 sm:border-b-0"
                 >
-                  <strong className="text-[28px] font-light text-[#2f261c]">
+                  <strong className="text-[34px] font-light text-[#2f261c]">
                     {item.value}
                   </strong>
-                  <span className="mt-1 text-[12px] font-black text-[#7a6650]">
+                  <span className="mt-2 text-[14px] font-black text-[#7a6650]">
                     {item.label}
                   </span>
                 </div>
@@ -217,151 +214,76 @@ export default function WorldPage() {
 
             <Link
               href="#countries"
-              className="mt-7 inline-flex items-center gap-2 text-[14px] font-black text-[#9a6a24]"
+              className="mt-8 inline-flex items-center gap-2 text-[15px] font-black text-[#9a6a24]"
               style={{ textDecoration: "none" }}
             >
               <span>자세히 보기</span>
-              <ChevronRight size={17} />
+              <ChevronRight size={18} />
             </Link>
           </article>
 
-          <article className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/88 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
-            <div className="mb-5 flex items-center justify-between gap-4">
+          <article className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/88 p-8 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
+            <div className="mb-6 flex items-center justify-between gap-4">
               <SectionMiniTitle title="대륙 지도" />
 
               <button
                 type="button"
-                className="inline-flex items-center gap-2 text-[14px] font-black text-[#a36f28] transition hover:text-[#7d4e16]"
+                className="inline-flex items-center gap-2 text-[15px] font-black text-[#a36f28] transition hover:text-[#7d4e16]"
               >
                 <span>지도 전체 보기</span>
-                <ChevronRight size={17} />
+                <ChevronRight size={18} />
               </button>
             </div>
 
-            <div className="relative flex min-h-[284px] items-center justify-center overflow-hidden rounded-[14px] bg-[#f6ecd9]">
-              {/* 지도는 잘리면 안 되므로 object-contain을 사용함 */}
+            <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[15px] bg-[#f6ecd9]">
               <img
                 src={images.map}
                 alt="WINKADIA 대륙 지도"
-                className="h-full max-h-[330px] w-full object-contain"
+                className="h-full max-h-[340px] w-full object-contain"
               />
 
-              <span className="pointer-events-none absolute bottom-5 left-5 text-[52px] font-light leading-none text-[#a36f28]/75">
+              <span className="pointer-events-none absolute bottom-6 left-6 text-[54px] font-light leading-none text-[#a36f28]/75">
                 ✧
               </span>
             </div>
           </article>
         </section>
 
-        {/* 주요 국가/세력 영역임 */}
         <section
           id="countries"
-          className="mt-5 rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/74 p-5 shadow-[0_14px_34px_rgba(88,59,25,0.06)]"
+          className="mt-10 rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/74 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.06)]"
         >
           <SectionHeader title="주요 국가 / 세력" actionLabel="모든 세력 보기" />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-3 xl:grid-cols-5">
             {countries.map((country) => (
-              <article
-                key={country.name}
-                className="group relative overflow-hidden rounded-[14px] border border-[#e0caab] bg-[#fffaf2] shadow-[0_12px_28px_rgba(88,59,25,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(88,59,25,0.12)]"
-              >
-                {/* 사진 아래에 실제 여백을 만들어 아이콘과 텍스트가 겹치지 않게 함 */}
-                <div className="relative" style={{ marginBottom: 112 }}>
-                  <div className="relative aspect-[16/7.2] overflow-hidden rounded-t-[14px] bg-[#2f261c]">
-                    {/* 국가 카드는 배경형 이미지라 object-cover를 사용함 */}
-                    <img
-                      src={country.image}
-                      alt={country.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.28)_100%)]" />
-                  </div>
-
-                  {/* 문장 아이콘은 사진 아래 여백 안으로 내려와 글자를 가리지 않게 배치함 */}
-                  <div
-                    className="absolute left-1/2 z-30 flex h-[68px] w-[62px] -translate-x-1/2 items-center justify-center shadow-[0_14px_26px_rgba(61,38,12,0.24)]"
-                    style={{ bottom: -66 }}
-                  >
-                    <div
-                      className="absolute inset-0 bg-[#f8ead1]"
-                      style={{
-                        clipPath:
-                          "polygon(50% 0%, 92% 16%, 92% 58%, 50% 100%, 8% 58%, 8% 16%)",
-                      }}
-                    />
-
-                    <div
-                      className="absolute inset-[4px] bg-[#9a6a24]"
-                      style={{
-                        clipPath:
-                          "polygon(50% 0%, 90% 16%, 90% 57%, 50% 96%, 10% 57%, 10% 16%)",
-                      }}
-                    />
-
-                    <div
-                      className="absolute inset-[8px] bg-[#7b511f]"
-                      style={{
-                        clipPath:
-                          "polygon(50% 0%, 88% 17%, 88% 56%, 50% 91%, 12% 56%, 12% 17%)",
-                      }}
-                    />
-
-                    <span className="relative z-10 translate-y-[-2px] text-[25px] font-black leading-none text-white">
-                      {country.emblem}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 pt-0 text-center">
-                  <h3 className="text-[17px] font-black tracking-[-0.03em] text-[#2f261c]">
-                    {country.name}
-                  </h3>
-
-                  <p className="mt-2 min-h-[42px] break-keep text-[13px] font-bold leading-[1.55] text-[#76634e]">
-                    {country.desc}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {country.tags.map((tag) => (
-                      <span
-                        key={`${country.name}-${tag}`}
-                        className="rounded-md bg-[#efe1ca] px-3 py-1 text-[11px] font-black text-[#8a642f]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
+              <CountryCard key={country.name} country={country} />
             ))}
           </div>
         </section>
 
-        {/* 역사 연대표 영역임 */}
-        <section className="mt-5 rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/78 p-6 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
+        <section className="mt-10 rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/78 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
           <SectionHeader title="역사 연대표" actionLabel="연대표 전체 보기" />
 
-          <div className="relative mt-7">
-            <div className="absolute left-0 right-0 top-[19px] hidden h-[2px] bg-[#c79a58] md:block" />
+          <div className="relative mt-9">
+            <div className="absolute left-0 right-0 top-[21px] hidden h-[2px] bg-[#c79a58] md:block" />
 
-            <div className="relative grid grid-cols-1 gap-8 md:grid-cols-5">
+            <div className="relative grid grid-cols-1 gap-9 md:grid-cols-5">
               {timeline.map((item) => (
                 <div key={item.year} className="relative text-center">
-                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#bd8940] bg-[#fff8ed] text-[16px] font-black text-[#a36f28] shadow-[0_0_0_5px_rgba(255,248,237,0.92)]">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#bd8940] bg-[#fff8ed] text-[17px] font-black text-[#a36f28] shadow-[0_0_0_5px_rgba(255,248,237,0.92)]">
                     ○
                   </div>
 
-                  <strong className="mt-3 block text-[15px] font-black text-[#5a4229]">
+                  <strong className="mt-4 block text-[16px] font-black text-[#5a4229]">
                     {item.year}
                   </strong>
 
-                  <h3 className="mt-2 text-[15px] font-black text-[#2f261c]">
+                  <h3 className="mt-2 text-[16px] font-black text-[#2f261c]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 break-keep text-[12px] font-bold leading-[1.55] text-[#76634e]">
+                  <p className="mx-auto mt-2 max-w-[190px] break-keep text-[13px] font-bold leading-[1.65] text-[#76634e]">
                     {item.desc}
                   </p>
                 </div>
@@ -370,16 +292,15 @@ export default function WorldPage() {
           </div>
         </section>
 
-        {/* 마법/유물/법칙/구조도 영역임 */}
-        <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_1fr_1fr_1.18fr]">
+        <section className="mt-10 grid grid-cols-1 gap-7 xl:grid-cols-[1fr_1fr_1fr_1.18fr]">
           {loreCards.map((card) => (
             <article
               key={card.title}
-              className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/88 p-5 shadow-[0_14px_34px_rgba(88,59,25,0.07)]"
+              className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/88 p-6 shadow-[0_14px_34px_rgba(88,59,25,0.07)]"
             >
               <SectionMiniTitle title={card.title} />
 
-              <div className="mt-4 aspect-[16/7.8] overflow-hidden rounded-[12px] bg-[#2f261c]">
+              <div className="mt-5 aspect-[16/7.8] overflow-hidden rounded-[13px] bg-[#2f261c]">
                 <img
                   src={card.image}
                   alt={card.title}
@@ -387,25 +308,24 @@ export default function WorldPage() {
                 />
               </div>
 
-              <p className="mt-4 min-h-[70px] break-keep text-[13px] font-bold leading-[1.6] text-[#6f5b45]">
+              <p className="mt-5 min-h-[82px] break-keep text-[15px] font-bold leading-[1.7] text-[#6f5b45]">
                 {card.desc}
               </p>
 
               <button
                 type="button"
-                className="mt-3 inline-flex items-center gap-2 text-[14px] font-black text-[#9a6a24]"
+                className="mt-4 inline-flex items-center gap-2 text-[15px] font-black text-[#9a6a24]"
               >
                 <span>자세히 보기</span>
-                <ChevronRight size={16} />
+                <ChevronRight size={17} />
               </button>
             </article>
           ))}
 
-          <article className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/88 p-5 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
+          <article className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/88 p-6 shadow-[0_14px_34px_rgba(88,59,25,0.07)]">
             <SectionMiniTitle title="세계 구조도" />
 
-            <div className="mt-4 flex aspect-[16/9] items-center justify-center rounded-[12px] bg-[#fffaf2]">
-              {/* 구조도는 잘리면 안 되므로 object-contain을 사용함 */}
+            <div className="mt-5 flex aspect-[16/9] items-center justify-center rounded-[13px] bg-[#fffaf2]">
               <img
                 src={images.structure}
                 alt="WINKADIA 세계 구조도"
@@ -415,25 +335,24 @@ export default function WorldPage() {
 
             <button
               type="button"
-              className="mt-4 inline-flex items-center gap-2 text-[14px] font-black text-[#9a6a24]"
+              className="mt-5 inline-flex items-center gap-2 text-[15px] font-black text-[#9a6a24]"
             >
               <span>자세히 보기</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={17} />
             </button>
           </article>
         </section>
 
-        {/* 용어 사전 + FAQ 영역임 */}
-        <section className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[0.92fr_1fr]">
-          <article className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/82 p-6 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
+        <section className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-[0.92fr_1fr]">
+          <article className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/82 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
             <SectionMiniTitle title="용어 사전 / 키워드" />
 
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {keywords.map((word) => (
                 <button
                   key={word}
                   type="button"
-                  className="h-10 rounded-full border border-[#e6d2b4] bg-[#fffaf2] px-4 text-[13px] font-black text-[#7a6650] transition hover:border-[#c08a35] hover:text-[#9a6a24]"
+                  className="h-[46px] rounded-full border border-[#e6d2b4] bg-[#fffaf2] px-4 text-[15px] font-black text-[#7a6650] transition hover:border-[#c08a35] hover:text-[#9a6a24]"
                 >
                   {word}
                 </button>
@@ -442,22 +361,22 @@ export default function WorldPage() {
 
             <button
               type="button"
-              className="mt-5 inline-flex items-center gap-2 text-[14px] font-black text-[#9a6a24]"
+              className="mt-6 inline-flex items-center gap-2 text-[15px] font-black text-[#9a6a24]"
             >
               <span>전체 용어 보기</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={17} />
             </button>
           </article>
 
-          <article className="rounded-[16px] border border-[#e2cdae] bg-[#fff8ed]/82 p-6 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
+          <article className="rounded-[17px] border border-[#e2cdae] bg-[#fff8ed]/82 p-7 shadow-[0_14px_34px_rgba(88,59,25,0.06)]">
             <SectionMiniTitle title="자주 묻는 질문" />
 
-            <div className="mt-5 overflow-hidden rounded-[12px] border border-[#ead8bd] bg-[#fffaf2]">
+            <div className="mt-6 overflow-hidden rounded-[13px] border border-[#ead8bd] bg-[#fffaf2]">
               {faqs.map((faq) => (
                 <button
                   key={faq}
                   type="button"
-                  className="flex min-h-[42px] w-full items-center justify-between border-b border-[#ead8bd] px-5 text-left text-[13px] font-black text-[#5f4930] last:border-b-0"
+                  className="flex min-h-[48px] w-full items-center justify-between border-b border-[#ead8bd] px-6 text-left text-[15px] font-black text-[#5f4930] last:border-b-0"
                 >
                   <span>{faq}</span>
                   <span className="text-[#a36f28]">⌄</span>
@@ -467,15 +386,91 @@ export default function WorldPage() {
 
             <button
               type="button"
-              className="mt-4 inline-flex items-center gap-2 text-[14px] font-black text-[#9a6a24]"
+              className="mt-5 inline-flex items-center gap-2 text-[15px] font-black text-[#9a6a24]"
             >
               <span>전체 FAQ 보기</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={17} />
             </button>
           </article>
         </section>
       </div>
     </div>
+  );
+}
+
+function CountryCard({
+  country,
+}: {
+  country: {
+    name: string;
+    desc: string;
+    tags: string[];
+    image: string;
+    emblem: string;
+  };
+}) {
+  return (
+    <article className="group overflow-hidden rounded-[16px] border border-[#e0caab] bg-[#fffaf2] shadow-[0_12px_28px_rgba(88,59,25,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(88,59,25,0.12)]">
+      <div className="aspect-[16/7.2] overflow-hidden bg-[#2f261c]">
+        <img
+          src={country.image}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="flex flex-col items-center px-5 pb-6 text-center">
+        <div className="relative z-10 -mt-[38px] mb-7 flex h-[74px] w-[68px] items-center justify-center shadow-[0_14px_26px_rgba(61,38,12,0.24)]">
+          <div
+            className="absolute inset-0 bg-[#f8ead1]"
+            style={{
+              clipPath:
+                "polygon(50% 0%, 92% 16%, 92% 58%, 50% 100%, 8% 58%, 8% 16%)",
+            }}
+          />
+
+          <div
+            className="absolute inset-[5px] bg-[#9a6a24]"
+            style={{
+              clipPath:
+                "polygon(50% 0%, 90% 16%, 90% 57%, 50% 96%, 10% 57%, 10% 16%)",
+            }}
+          />
+
+          <div
+            className="absolute inset-[10px] bg-[#7b511f]"
+            style={{
+              clipPath:
+                "polygon(50% 0%, 88% 17%, 88% 56%, 50% 91%, 12% 56%, 12% 17%)",
+            }}
+          />
+
+          <span className="relative z-10 translate-y-[-2px] text-[27px] font-black leading-none text-white">
+            {country.emblem}
+          </span>
+        </div>
+
+        <h3 className="text-[18px] font-black tracking-[-0.03em] text-[#2f261c]">
+          {country.name}
+        </h3>
+
+        <p className="mt-3 min-h-[42px] max-w-[220px] break-keep text-[13px] font-bold leading-[1.55] text-[#76634e]">
+          {country.desc}
+        </p>
+
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {country.tags.map((tag) => (
+            <span
+              key={`${country.name}-${tag}`}
+              className="rounded-md bg-[#efe1ca] px-3 py-1 text-[12px] font-black text-[#8a642f]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -487,15 +482,15 @@ function SectionHeader({
   actionLabel: string;
 }) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-4">
+    <div className="mb-7 flex items-center justify-between gap-4">
       <SectionMiniTitle title={title} />
 
       <button
         type="button"
-        className="inline-flex items-center gap-2 text-[14px] font-black text-[#a36f28] transition hover:text-[#7d4e16]"
+        className="inline-flex items-center gap-2 text-[15px] font-black text-[#a36f28] transition hover:text-[#7d4e16]"
       >
         <span>{actionLabel}</span>
-        <ChevronRight size={17} />
+        <ChevronRight size={18} />
       </button>
     </div>
   );
@@ -504,8 +499,8 @@ function SectionHeader({
 function SectionMiniTitle({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[24px] leading-none text-[#b9893e]">✦</span>
-      <h2 className="text-[22px] font-black tracking-[-0.04em] text-[#2d2419]">
+      <span className="text-[25px] leading-none text-[#b9893e]">✦</span>
+      <h2 className="text-[24px] font-black tracking-[-0.04em] text-[#2d2419]">
         {title}
       </h2>
     </div>

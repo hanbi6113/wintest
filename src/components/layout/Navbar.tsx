@@ -3,6 +3,8 @@
 // sanctuary 영역 상단 네비게이션 컴포넌트임.
 // 실제 게임 플레이 경로(/sanctuary/game/play/*)에서만 풀페이지 몰입을 위해 숨김.
 // 리디자인 기준으로 크림 배경, 골드 포인트, 중앙 메뉴형 헤더로 구성함.
+// 데스크톱에서는 grid 3분할 구조로 로고/메뉴/우측 기능 영역을 분리함.
+// 이렇게 해야 우측 로그인/프로필 영역 너비가 달라도 중앙 메뉴가 화면 기준 가운데에 고정됨.
 
 "use client"; // 이 파일이 브라우저에서 동작하는 클라이언트 컴포넌트임
 
@@ -40,13 +42,17 @@ export default function Navbar() {
   }; // 현재 경로와 메뉴 경로를 비교해 활성 상태를 판단함
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 border-b border-[#eadcc7]/80 bg-[#fbf6ed]/95 backdrop-blur-xl">
+    <header className="fixed left-0 right-0 top-0 z-50 flex justify-center border-b border-[#eadcc7]/80 bg-[#fbf6ed]/95 backdrop-blur-xl">
       {/* 상단 전체 헤더 영역임 */}
-      <div className="mx-auto flex h-[86px] w-full max-w-[1500px] items-center justify-between px-7 lg:px-12">
+
+      <div className="grid h-[86px] w-full max-w-[1560px] grid-cols-[1fr_auto_1fr] items-center px-6 sm:px-8 lg:px-10">
         {/* 헤더 내부 최대 폭과 좌우 여백을 잡음 */}
+        {/* grid-cols-[1fr_auto_1fr] 구조로 왼쪽/가운데/오른쪽을 분리함 */}
+        {/* 가운데 auto 컬럼에 메뉴를 넣어 메뉴가 화면 중앙에 고정되도록 함 */}
+
         <Link
           href="/sanctuary"
-          className="group inline-flex items-center gap-1"
+          className="group inline-flex w-fit items-center gap-1 justify-self-start"
           style={{ textDecoration: "none" }}
         >
           {/* 텍스트 로고임 */}
@@ -56,8 +62,10 @@ export default function Navbar() {
           <span className="-ml-1 -mt-6 text-[18px] text-[#b8873f]">✦</span>
         </Link>
 
-        <nav className="hidden items-center justify-center gap-12 lg:flex">
+        <nav className="hidden items-center justify-center gap-12 justify-self-center lg:flex">
           {/* 데스크톱 중앙 메뉴 영역임 */}
+          {/* justify-self-center로 로고/우측 기능 영역 너비와 상관없이 메뉴 묶음을 가운데 고정함 */}
+
           {navLinks.map((item) => {
             const active = isActive(item.href); // 현재 메뉴 활성 여부를 저장함
 
@@ -81,8 +89,10 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center justify-end gap-4 lg:flex">
+        <div className="hidden items-center justify-end gap-4 justify-self-end lg:flex">
           {/* 데스크톱 오른쪽 기능 영역임 */}
+          {/* 오른쪽 기능들은 오른쪽 끝에 붙이고, 중앙 메뉴 위치에는 영향을 주지 않게 함 */}
+
           <button
             type="button"
             className="flex h-11 w-11 items-center justify-center rounded-full text-[#211b15] transition hover:bg-[#efe2d0]"
@@ -140,7 +150,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e4d2b9] bg-[#fffaf2] text-[#5f4930] lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e4d2b9] bg-[#fffaf2] text-[#5f4930] justify-self-end lg:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Menu"
         >
@@ -151,7 +161,10 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="border-t border-[#eadcc7] bg-[#fbf6ed]/98 px-6 py-5 shadow-[0_20px_50px_rgba(80,58,28,0.12)] lg:hidden">
           {/* 모바일 드롭다운 메뉴 영역임 */}
+
           <div className="mx-auto flex max-w-[560px] flex-col gap-2">
+            {/* 모바일 메뉴는 좁은 화면에서만 열리므로 별도 중앙 정렬 폭을 사용함 */}
+
             {navLinks.map((item) => {
               const active = isActive(item.href); // 모바일 메뉴 활성 여부를 저장함
 
@@ -173,6 +186,8 @@ export default function Navbar() {
             })}
 
             <div className="mt-3 border-t border-[#eadcc7] pt-4">
+              {/* 모바일 언어 전환 및 로그인/프로필 영역임 */}
+
               <div className="mb-3 flex justify-center">
                 <LanguageToggle />
               </div>
