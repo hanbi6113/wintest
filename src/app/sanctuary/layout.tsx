@@ -4,25 +4,31 @@
 // 리디자인 기준으로 전체 배경을 크림/골드톤으로 통일함.
 // 기존 Navbar, Footer, 썸네일 프리페치 연결은 유지함.
 // 페이지별 콘텐츠 폭과 중앙 정렬은 각 page.tsx에서 처리함.
-// 여기에서 공통 max-width shell을 걸면 Game 페이지처럼 이미 자체 중앙 정렬을 가진 페이지까지 틀어질 수 있음.
-// Footer가 overflow-hidden 부모 안에 갇히지 않도록 Footer를 장식/본문 wrapper 밖으로 분리함.
+// Footer는 main 밖에 두고, overflow-hidden wrapper 밖에 둬서 잘리지 않게 함.
+//
+// 중요:
+// globals.css는 건드리지 않음.
+// Footer가 들어가는 부모를 viewport 전체 기준으로 잡기 위해
+// sanctuary wrapper는 w-full, Footer wrapper는 w-screen을 사용함.
+// left-1/2, -translate-x-1/2 같은 강제 이동은 사용하지 않음.
 
-"use client"; // 이 파일이 브라우저에서 동작하는 클라이언트 컴포넌트임
+"use client";
 
-import { useEffect } from "react"; // sanctuary 진입 시 썸네일을 백그라운드로 프리페치하기 위해 사용함
-import { usePathname } from "next/navigation"; // 현재 경로가 실제 게임 플레이 페이지인지 확인하기 위해 사용함
-import AuthGuard from "@/components/auth/AuthGuard"; // 로그인 여부를 확인하고 보호된 페이지 접근을 관리하는 컴포넌트를 가져옴
-import Navbar from "@/components/layout/Navbar"; // sanctuary 영역 공통 상단 네비게이션을 가져옴
-import Footer from "@/components/layout/Footer"; // sanctuary 영역 공통 하단 푸터를 가져옴
-import { seriesVideos } from "@/data/series-videos"; // Home/Series 카드에 쓸 썸네일 path 목록을 가져옴
-import { prefetchThumbnails } from "@/lib/thumbnail-cache"; // 백그라운드 URL 발급 + 이미지 바이트 프리로드를 트리거함
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import AuthGuard from "@/components/auth/AuthGuard";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { seriesVideos } from "@/data/series-videos";
+import { prefetchThumbnails } from "@/lib/thumbnail-cache";
 
 export default function SanctuaryLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname(); // 현재 페이지 경로를 가져옴
+  const pathname = usePathname();
+
   const isGamePlayRoute = pathname.startsWith("/sanctuary/game/play/");
   // 실제 게임 플레이 화면인지 판단함
   // 게임 플레이 화면은 별도 전체 화면처럼 보여야 하므로 상단 여백을 제거함
@@ -31,13 +37,11 @@ export default function SanctuaryLayout({
     prefetchThumbnails(seriesVideos.map((video) => video.thumbnailPath));
   }, []);
   // sanctuary 진입 시 시리즈 썸네일을 미리 불러옴
-  // Home/Series 페이지에서 썸네일이 늦게 뜨는 현상을 줄이기 위한 처리임
 
   return (
-    <div className="relative flex min-h-[100dvh] w-full flex-col bg-[#fbf6ed] text-[#211b15]">
+    <div className="relative flex min-h-[100dvh] w-full min-w-0 flex-col overflow-x-hidden bg-[#fbf6ed] text-[#211b15]">
       {/* sanctuary 전체 레이아웃 wrapper임 */}
-      {/* Footer까지 포함하는 최상위 wrapper에는 overflow-hidden을 걸지 않음 */}
-      {/* 그래야 Footer가 부모 영역 안에서 잘리거나 왼쪽 폭에 갇히지 않음 */}
+      {/* 부모 기준을 화면 전체 너비로 유지하기 위해 w-full, min-w-0만 사용함 */}
 
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Navbar와 page content, 배경 장식만 감싸는 영역임 */}
@@ -69,15 +73,15 @@ export default function SanctuaryLayout({
         >
           {/* 페이지 실제 콘텐츠 영역임 */}
           {/* 일반 페이지는 Navbar 높이만큼 paddingTop을 주고, 게임 플레이 페이지는 전체 화면용이라 paddingTop을 제거함 */}
-          {/* 실제 보호가 필요한 페이지 콘텐츠만 AuthGuard로 감쌈 */}
 
           <AuthGuard>{children}</AuthGuard>
         </main>
       </div>
 
-      <div className="relative z-20 w-full shrink-0">
+      <div className="relative z-20 w-screen min-w-0 shrink-0 overflow-x-hidden">
         {/* sanctuary 공통 하단 푸터 영역임 */}
-        {/* overflow-hidden이 걸린 본문 wrapper 밖에 있으므로 화면 전체 너비를 정상적으로 사용함 */}
+        {/* Footer의 부모를 viewport 전체 너비로 잡음 */}
+        {/* 왼쪽 벽에 붙는 문제를 막기 위해 이 wrapper에서 w-screen을 사용함 */}
 
         <Footer />
       </div>

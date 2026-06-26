@@ -21,25 +21,38 @@ export default function RootLayout({
   children: React.ReactNode; // 현재 접속한 페이지 컴포넌트가 children으로 들어옴
 }) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="ko"
+      data-scroll-behavior="smooth"
+      className="h-full w-full overflow-x-hidden"
+      suppressHydrationWarning
+    >
       <body
-        className="min-h-dvh overflow-x-hidden bg-sanctuary"
+        className="m-0 min-h-dvh w-full overflow-x-hidden bg-sanctuary"
         suppressHydrationWarning
       >
-        {/* 전체 body가 최소 화면 높이를 가지도록 함 */}
-        {/* overflow-x-hidden으로 가로 스크롤을 막음 */}
+        {/* 전체 body가 브라우저 화면 전체 너비를 기준으로 잡히도록 함 */}
+        {/* 여기에는 max-w, mx-auto, container, px-* 같은 공통 wrapper를 절대 넣지 않음 */}
 
         <LanguageProvider>
           {/* 언어 상태를 앱 전체에서 사용할 수 있도록 감쌈 */}
+
           <AuthProvider>
             {/* 인증 상태를 앱 전체에서 사용할 수 있도록 실제 페이지 내용을 감쌈 */}
-            {children}
+
+            <div className="min-h-dvh w-full min-w-0 overflow-x-hidden">
+              {/* 실제 앱 페이지들이 들어가는 최상위 viewport 기준 wrapper임 */}
+              {/* Footer가 부모 폭 안에 갇히지 않도록 w-full 기준만 잡음 */}
+              {/* 여기에도 max-w, mx-auto, container, px-*를 절대 넣지 않음 */}
+
+              {children}
+            </div>
           </AuthProvider>
         </LanguageProvider>
 
         <div className="pointer-events-none fixed inset-0 z-[9999]">
           {/* 하트 트레일 효과가 문서 높이를 차지하지 않도록 fixed 레이어로 분리함 */}
-          {/* 이 div가 없으면 HeartTrail 내부 구조에 따라 푸터 아래 빈 공간이 생길 수 있음 */}
+
           <HeartTrail />
         </div>
       </body>
