@@ -1,6 +1,6 @@
 // src/types/game.ts
 //
-// Game 페이지에서 사용할 캐릭터, 루트, 에피소드, FMV 장면, 선택지, 갤러리 데이터 타입을 정의함.
+// Game 페이지에서 사용할 캐릭터, 루트, 에피소드, FMV 장면, 선택지, 갤러리 데이터 타입을 정의함
 
 export type GameCharacter = {
   id: string;
@@ -30,7 +30,8 @@ export type GameChoice = {
   desc: string;
   nextSceneId?: string;
   href?: string;
-}; // FMV 선택지 타입임
+  affectionChange?: number;
+}; // FMV 선택지와 선택 시 호감도 변화량 타입임
 
 export type GameScene = {
   id: string;
